@@ -8,10 +8,10 @@ import "@fontsource/inter/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Hasan Ahmed | Senior Platform Consultant",
-  description: "Hasan Ahmed is a senior platform consultant and software engineer specializing in Salesforce, cloud integrations, and enterprise systems.",
+  title: "Hasan Ahmed | Senior Software Consultant",
+  description: "Hasan Ahmed is a senior software consultant and software engineer specializing in Salesforce, cloud integrations, and enterprise systems.",
   openGraph: {
-    title: "Hasan Ahmed | Senior Platform Consultant",
+    title: "Hasan Ahmed | Senior Software Consultant",
     description: "Salesforce specialist, software engineer, and cloud integration consultant based in Karachi, Pakistan.",
     type: "website",
   },

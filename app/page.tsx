@@ -12,25 +12,79 @@ const nav = [
 
 const skills = [
   { folder: "☁ salesforce/", title: "Salesforce Platform", tags: ["Apex", "LWC", "Aura", "Flows", "Service Cloud", "Sales Cloud", "OmniStudio", "Experience Cloud", "Salesforce Voice"] },
-  { folder: "⌘ cloud/", title: "Cloud & Integrations", tags: ["AWS", "Amazon Connect", "Lambda", "S3", "MuleSoft", "DataWeave", "REST API", "EventBridge"] },
+  { folder: "☁ cloud/", title: "Cloud & Integrations", tags: ["AWS", "Amazon Connect", "Lambda", "S3", "MuleSoft", "DataWeave", "REST API", "EventBridge"] },
   { folder: "{ } backend/", title: "Backend Engineering", tags: ["C#", ".NET Core", "Web API", "Dapper", "SQL Server", "PostgreSQL", "DynamoDB", "Elasticsearch"] },
-  { folder: "</> frontend/", title: "Frontend & Mobile", tags: ["Vue.js", "TypeScript", "Blazor WASM", "Vuetify", "Xamarin", ".NET MAUI"] },
+  { folder: "</> frontend/", title: "Frontend & Mobile", tags: ["Vue.js", "TypeScript", "Blazor WASM", "Vuetify", "Xamarin", ".NET MAUI", "AngularJS", "Android"] },
+  { folder: "✦ AI/", title: "Artificial Intelligence", tags: ["Claude", "Claude Code", "ChatGPT", "Codex"] },
   { folder: "⑂ devops/", title: "DevOps & Tools", tags: ["Git", "GitHub Actions", "CI/CD", "Copado", "DevOps Center"] },
   { folder: "◇ architecture/", title: "System Design", tags: ["API Integration", "Event-Driven Systems", "Security", "Data Modeling", "Automation"] },
 ];
 
 const projects = [
-  { name: "cloud-contact-center", description: "Cloud telephony, automated IVR, agent routing and outbound campaign management.", tags: ["Salesforce Voice", "Amazon Connect"], visual: "flow" },
-  { name: "customer-portal", description: "Customer self-service portal and reusable components for customer information management.", tags: ["LWR", "LWC"], visual: "browser" },
-  { name: "enterprise-integration", description: "API-led connectivity, data transformation and cross-platform business automation.", tags: ["MuleSoft", "AWS"], visual: "api" },
+  {
+    name: "Cloud Contact Center",
+    description:
+      "A cloud-based contact center solution designed to streamline sales and customer service operations through cloud telephony, automated IVR, intelligent agent routing, and outbound campaign management. The platform automatically displays customer profiles during calls and integrates data from multiple sources to support targeted marketing campaigns and personalized customer experiences.",
+    tags: [
+      "Salesforce Sales Cloud",
+      "Salesforce Service Cloud",
+      "Salesforce Voice",
+      "Amazon Connect",
+      "MuleSoft"
+    ],
+    visual: "flow"
+  },
+  {
+    name: "Renewable Energy Project Management Platform",
+    description:
+      "An enterprise project management platform designed to streamline the planning, execution, and monitoring of renewable energy projects. The platform supports end-to-end site lifecycle management, including site construction, job and task management, cost tracking, resource allocation, and user management.",
+    tags: ["Salesforce", "Sitetracker"],
+    visual: "browser"
+  },
+  {
+    name: "Accounting & Tax Management Platform",
+    description:
+      "An end-to-end accounting and tax management platform designed for a US-based accounting firm. The platform centralizes multi-client management, tax preparation, sales tax filing, bookkeeping, payroll, and financial operations. It streamlines business workflows, reduces manual administrative efforts, and simplifies the management of client information and accounting activities.",
+    tags: ["Blazor", ".NET", "SQL Server", "RingCentral", "Dapper"],
+    visual: "api"
+  },
+  {
+    name: "Hospitality Integration & Automation Platform",
+    description:
+      "An enterprise integration solution designed to connect multiple business systems within the hospitality industry. The platform leverages API-led connectivity, automated data transformation, and cross-platform integrations to streamline business processes, improve operational efficiency, and enhance the customer experience.",
+    tags: ["Skyvia", "Salesforce", "AWS"],
+    visual: "api"
+  },
+  {
+    name: "Insurance Sales & Management Platform",
+    description:
+      "An enterprise application designed to streamline insurance sales operations, lead management, agent performance tracking, and training. The platform enables insurance agents and management teams to automate workflows, efficiently manage daily operations, and improve overall business productivity.",
+    tags: [
+      "Xamarin",
+      "Angular",
+      ".NET",
+      "Elasticsearch",
+      "Vue.js",
+      "SQL Server",
+      "AWS"
+    ],
+    visual: "api"
+  },
+  {
+    name: "Healthcare Management Application",
+    description:
+      "A HIPAA-compliant healthcare application designed to streamline patient management, appointment scheduling, and healthcare service delivery. The platform facilitates secure communication between patients and healthcare providers, protects sensitive medical information, and enhances operational efficiency through a seamless digital healthcare experience.",
+    tags: ["Android", "iOS", ".NET", "Firebase"],
+    visual: "api"
+  }
 ] as const;
 
 const career = [
-  { date: "HEAD → current", role: "Senior Platform Consultant", company: "Ten Pulse", detail: "Enterprise Salesforce consulting and platform solutions." },
-  { date: "2022 — Previous role", role: "Salesforce Technical Consultant", company: "Tectonic", detail: "CRM implementations, cloud integrations, and contact center solutions." },
+  { date: "HEAD → current", role: "Senior Platform Consultant", company: "10Pearls", detail: "Enterprise Salesforce consulting and platform solutions." },
+  { date: "2022 — 2026", role: "Salesforce Technical Consultant", company: "Tectonic", detail: "CRM implementations, cloud integrations, and contact center solutions." },
   { date: "2019 — 2022", role: "Senior Software Engineer", company: "", detail: "Enterprise application development and backend services." },
-  { date: "2018 — 2019", role: "Xamarin Developer", company: "", detail: "Cross-platform mobile application engineering." },
-  { date: "2016", role: "BS Software Engineering", company: "Bahria University", detail: "Initial commit." },
+  { date: "2018 — 2019", role: "Xamarin Developer", company: "LN Technologies", detail: "Cross-platform mobile application engineering." },
+  { date: "2016 - 2018", role: "Software Engineer", company: "Logic Unit", detail: "Initial commit." },
 ];
 
 const certifications = ["Salesforce Administrator", "Platform App Builder", "Platform Developer I", "Platform Developer II", "Sharing & Visibility Architect", "MuleSoft Developer"];
@@ -92,7 +146,7 @@ function Terminal() {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   return <>
-    <header className="site-header"><div className="shell header-inner"><a className="brand" href="#dev-home">&lt;hasan.dev/&gt;</a><Button className="mobile-toggle" variant="ghost" size="icon" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={20}/> : <Menu size={20}/>}</Button><nav className={`nav-links${menuOpen ? " open" : ""}`} aria-label="Main navigation">{nav.map(([text, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{text}</a>)}</nav></div></header>
+    <header className="site-header"><div className="shell header-inner"><a className="brand" href="#dev-home">&lt;hasan.SE/&gt;</a><Button className="mobile-toggle" variant="ghost" size="icon" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={20}/> : <Menu size={20}/>}</Button><nav className={`nav-links${menuOpen ? " open" : ""}`} aria-label="Main navigation">{nav.map(([text, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{text}</a>)}</nav></div></header>
 
     <main>
       <section id="dev-home" className="hero"><div className="shell"><div className="hero-grid"><Reveal><span className="online"><span className="online-dot"/> system.status = &quot;online&quot;</span><p className="prompt"><span>$</span> whoami</p><h1>Hasan Ahmed<span className="cursor">_</span></h1><p className="role">&gt; Senior Platform Consultant</p><p className="hero-description">Software Engineer. Salesforce Specialist. Cloud Integration Consultant. Building scalable systems and solving complex business problems through technology.</p><div className="hero-actions"><Button asChild><a href="#dev-projects">view_projects()</a></Button><Button asChild variant="outline"><a href="#dev-contact">contact_me()</a></Button></div></Reveal><Reveal><CodeWindow/></Reveal></div><div className="stats">{[["10+","Years Experience"],["4+","Salesforce Years"],["5+","Industry Projects"],["06","Certifications"]].map(([value,label]) => <div className="stat" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></div></section>
