@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowUpRight, Check, Menu, X } from "lucide-react";
+import { ArrowUpRight, Check, Download, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const nav = [
@@ -273,7 +273,34 @@ function Terminal() {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   return <>
-    <header className="site-header"><div className="shell header-inner"><a className="brand" href="#dev-home">&lt;hasan.SE/&gt;</a><Button className="mobile-toggle" variant="ghost" size="icon" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={20}/> : <Menu size={20}/>}</Button><nav className={`nav-links${menuOpen ? " open" : ""}`} aria-label="Main navigation">{nav.map(([text, id]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{text}</a>)}</nav></div></header>
+    <header className="site-header">
+      <div className="shell header-inner">
+        <a className="brand" href="#dev-home">&lt;hasan.SE/&gt;</a>
+        <Button
+          className="mobile-toggle"
+          variant="ghost"
+          size="icon"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X size={20}/> : <Menu size={20}/>}
+        </Button>
+        <nav className={`nav-links${menuOpen ? " open" : ""}`} aria-label="Main navigation">
+          {nav.map(([text, id]) => (
+            <a className="nav-page-link" key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
+              {text}
+            </a>
+          ))}
+          <Button asChild size="sm" className="nav-download">
+            <a href="/hasan-cv.pdf" download="Hasan Ahmed - CV.pdf" onClick={() => setMenuOpen(false)}>
+              <Download size={15} aria-hidden="true"/>
+              Download CV/Resume
+            </a>
+          </Button>
+        </nav>
+      </div>
+    </header>
 
     <main>
       <section id="dev-home" className="hero"><div className="shell"><div className="hero-grid"><Reveal><span className="online"><span className="online-dot"/> system.status = &quot;online&quot;</span><p className="prompt"><span>$</span> whoami</p><h1>Hasan Ahmed<span className="cursor">_</span></h1><p className="role">&gt; Senior Software Consultant</p><p className="hero-description">Software Engineer. Salesforce Specialist. Cloud Integration Consultant. Building scalable systems and solving complex business problems through technology.</p><div className="hero-actions"><Button asChild><a href="#dev-projects">view_projects()</a></Button><Button asChild variant="outline"><a href="#dev-contact">contact_me()</a></Button></div></Reveal><Reveal><CodeWindow/></Reveal></div><div className="stats">{[["10+","Years Experience"],["4+","Salesforce Years"],["5+","Industry Projects"],["06","Certifications"]].map(([value,label]) => <div className="stat" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></div></section>
